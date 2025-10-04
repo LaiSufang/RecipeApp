@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="RecipeApp.RecipeDetailPage"
+             Title="RecipeDetailPage"
+             NavigationPage.HasNavigationBar="False">
+    
+    <ScrollView BackgroundColor="#DFD8F7">
+        
+        <Grid RowDefinitions="*, *, auto"
+              HorizontalOptions="Center"
+              Margin="20"
+              Padding="10"
+              RowSpacing="10">
+            <!--image section: first row -->
+            <Image HeightRequest="400" 
+                   WidthRequest="400"  
+                   x:Name="RecipeImage"/>
+            <!--recipe detail: second row-->
+            <StackLayout Grid.Row="1" Spacing="18">
+                <Label x:Name="RecipeTitle"
+                       FontSize="Large"
+                       FontAttributes="Bold"/>
+
+                <HorizontalStackLayout >
+                    <Label Text="Category: " FontAttributes="Bold"/>
+                    <Label x:Name="LbCategory" />
+                </HorizontalStackLayout>
+
+                <HorizontalStackLayout>
+                    <Label Text="Prep time: " FontAttributes="Bold"/>
+                    <Label x:Name="LbPrepTime"/>
+                </HorizontalStackLayout>
+
+                <Label Text="Description:" FontAttributes="Bold"/>
+                <Label x:Name="LbDescription"/>
+
+                <Label Text="Ingredients:" FontAttributes="Bold"/>
+                <Label x:Name="LbIngredients"/>
+
+                <Label Text="Instructions:" FontAttributes="Bold"/>
+                <Label x:Name="LbInstructions"/>
+            </StackLayout>
+        
+            <!--button: third row-->
+            <Button Grid.Row="2"
+                    Text="Back"
+                    BackgroundColor="#9880e5"
+                    FontSize="Medium"
+                    FontAttributes="Bold"
+                    WidthRequest="150"
+                    Margin="20"
+                    Clicked="Button_Clicked"/>
+        </Grid>
+    </ScrollView>
+</ContentPage>
